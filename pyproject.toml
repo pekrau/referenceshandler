@@ -1,0 +1,23 @@
+[project]
+name = "referenceshandler"
+version = "0.1.0"
+description = "Handle bibliographic data read from different file formats, using CSL JSON as standard format."
+readme = "README.md"
+authors = [
+    { name = "Per Kraulis", email = "per.kraulis@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "bibtexparser>=2.1.0",
+    "jsonpatch>=1.48",
+    "jsonschema>=4.26.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
