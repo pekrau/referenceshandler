@@ -1,14 +1,14 @@
-"""Default reference styling; approximates the CSE Name-Year specification.
+"Reference styling classes."
 
-See https://www.csemanual.org/Tools/CSE-Citation-Quick-Guide.html
-and https://writing.wisc.edu/handbook/citation/doccse/nameyear/
-"""
-
-from .base import BaseStylist
+from .base import BaseStyling
 
 
-class DefaultStylist(BaseStylist):
-    "Default reference styling; similar but not same as the CSE Name-Year specification."
+class DefaultStyling(BaseStyling):
+    """Default reference styling; approximates the CSE Name-Year specification.
+    See https://www.csemanual.org/Tools/CSE-Citation-Quick-Guide.html
+    and https://writing.wisc.edu/handbook/citation/doccse/nameyear/
+    """
+
 
     def get_citation(self, reference):
         "Generate tokens building the citation given the reference."
@@ -24,7 +24,7 @@ class DefaultStylist(BaseStylist):
     def get_record(self, reference):
         "Generate tokens building the bibliographic record for the given reference."
         authors = reference.get("author")
-        yield self.get_full_name(authors[0], family_first=True)
+        yield self.get_full_name(authors[0])
         for author in authors[1:]:
             yield ", "
             if author is authors[-1]:

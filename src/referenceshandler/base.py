@@ -73,7 +73,7 @@ class BaseParser(Container):
         raise NotImplemented
 
 
-class BaseStylist:
+class BaseStyling:
     """Abstract class for styling citations and references.
     This class must be inherited and implemented for a specific reference style.
     """
@@ -94,7 +94,7 @@ class BaseStylist:
             return author["family"]
 
     def get_full_name(
-        self, author, family_first=False, givens_initial=True, given_first_full=True
+            self, author, family_first=True, family_first_delimiter=" ", givens_initial=True, given_first_full=False
     ):
         "Return the full name, specified by the flags."
         if particle := author.get("non-dropping-particle"):
@@ -108,17 +108,15 @@ class BaseStylist:
         givens = author.get("given", "").split()
         if givens_initial:
             if given_first_full:
-                given = givens[0]
-                if len(given) > 1:
-                    givens[0] = given + " "
+                start = 1
             else:
-                givens[0] = givens[0].upper()[0]
-            for pos, given in enumerate(givens[1:], start=1):
+                start = 0
+            for pos, given in enumerate(givens[start:], start=start):
                 parts = given.split("-")
                 givens[pos] = "".join([p.upper()[0] for p in parts])
         given = "".join(givens)
         if family_first:
-            return f"{family}, {given}"
+            return f"{family}{family_first_delimiter}{given}"
         else:
             return f"{given} {family}"
 

@@ -1,6 +1,6 @@
 # referenceshandler
 
-Library and tools to handle bibliographic data read from different file formats,
+Handle bibliographic data read from different file formats,
 using CSL JSON as standard format.
 
 This implementation was guided by

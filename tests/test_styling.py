@@ -1,29 +1,29 @@
-"Test styling using the DefaultStylist."
+"Test styling."
 
-from referenceshandler.bibtexparser import BibtexParser
-from referenceshandler.defaultstylist import DefaultStylist
+from referenceshandler.library import Library
+from referenceshandler.styling import DefaultStyling
 
 
-def test_stylist():
-    "Test the output from DefaultStylist."
-    parser = BibtexParser()
-    parser.parse(BIBTEX)
-    references = parser.references()
+def test_styling():
+    "Test the output from DefaultStyling."
+    library = Library()
+    library.read_text(BIBTEX, format="bibtex")
+    references = library.references()
     assert len(references) == 2
-    stylist = DefaultStylist()
-    citation = build_string(stylist.get_citation(references[0]))
+    styling = DefaultStyling()
+    citation = build_string(styling.get_citation(references[0]))
     assert citation == "Lie-Panis et al. 2026"
-    record = build_string(stylist.get_record(references[0]))
+    record = build_string(styling.get_record(references[0]))
     assert (
         record
-        == "Lie-Panis, Julien , Léo  Fitouchi, Nicolas  Baumard, and Jean-Baptiste  André. 2026. Why human societies adopt rigid moral rules: The efficiency-robustness trade-off._Proc. Natl. Acad. Sci. U. S. A._ 123(28):e2535467123."
+        == "Lie-Panis J, Fitouchi L, Baumard N, and André JB. 2026. Why human societies adopt rigid moral rules: The efficiency-robustness trade-off._Proc. Natl. Acad. Sci. U. S. A._ 123(28):e2535467123."
     )
-    citation = build_string(stylist.get_citation(references[1]))
+    citation = build_string(styling.get_citation(references[1]))
     assert citation == "Williams et al. 2026"
-    record = build_string(stylist.get_record(references[1]))
+    record = build_string(styling.get_record(references[1]))
     assert (
         record
-        == "Williams, Daniel , Sam  Wilkinson, and Kengo  Miyazono. 2026. _The Social Roots of Delusions_. Oxford, England: Oxford University Press."
+        == "Williams D, Wilkinson S, and Miyazono K. 2026. _The Social Roots of Delusions_. Oxford, England: Oxford University Press."
     )
 
 

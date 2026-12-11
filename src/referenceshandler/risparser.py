@@ -36,6 +36,8 @@ class RisParser(BaseParser):
             case _:
                 raise ValueError(f"cannot handle RIS type '{entry['TY'][0]}'")
         self.set("id", "ID")
+        # Ensure that id is lower case.
+        reference["id"] = reference["id"].casefold()
         self.set("title", "TI", "T1")
         if values := (entry.get("AU", []) + entry.get("A1", [])):
             reference["author"] = self.convert_names(values)
@@ -82,13 +84,13 @@ class RisParser(BaseParser):
                     reference["PMID"] = parts[-1]
             elif "URL" not in reference:  # Can keep only one URL?
                 reference["URL"] = url
-        # If no id in the source, then synthesize it.
+        # If no id in the source, then synthesize it. Note: lower case!
         if reference["id"] == "__dummy__":
             try:
                 reference["id"] = (
                     f'{reference["author"][0]["family"].casefold().replace(' ', '-')}{reference["issued"]["date-parts"][0][0]}'
                 )
-            except KeyError, IndexError:  # Desperate measure...
+            except KeyError, IndexError:  # Desperate solution...
                 count = 0
                 while f"id{count}" in self:
                     count += 1
