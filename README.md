@@ -4,7 +4,7 @@ Handle bibliographic data read from different file formats, using CSL
 JSON as standard format.
 
 This implementation was guided by
-[Library Format: Bibliographic and citation record formats]https://libraryformat.com/
+[Library Format: Bibliographic and citation record formats](https://libraryformat.com/)
 and
 [The CSE-Style Citation Quick Guide; Name-Year](https://www.csemanual.org/Tools/CSE-Citation-Quick-Guide.html).
 
@@ -23,7 +23,7 @@ APA style 7th editition, English https://www.scribbr.com/category/apa-style/
 - Tomasello (2016)
 - Tomasello, M. (2016). *A Natural History of Human Morality.* Harvard University Press.
 
-CSE name-year https://www.csemanual.org/Tools/CSE-Citation-Quick-Guide.html
+CSE name-year https://www.csemanual.org/Tools/CSE-Citation-Quick-Guide.html, tab "Name-Year"
 
 - Graham JR. 2019. The structure and stratigraphical relations of the Lough Nafooey Group, South Mayo. Irish Journal of Earth Sciences. 37: 1–18.
 - (Graham 2019)

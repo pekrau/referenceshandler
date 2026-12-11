@@ -11,6 +11,7 @@ def test_bibtex():
     import json
     with open("bibtex.json", "w") as outfile:
         json.dump(references, outfile, ensure_ascii=False, indent=2)
+    parser.write("csl_json.json")
 
 def test_patch():
     parser = BibtexParser()
@@ -125,6 +126,3 @@ isbn =  9789173270298,
 language = "sv"
 }
 """
-
-if __name__ == "__main__":
-    test_bibtex()
