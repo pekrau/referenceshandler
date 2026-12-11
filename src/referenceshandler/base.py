@@ -21,6 +21,9 @@ class Container:
     def __contains__(self, id):
         return id in self._references
 
+    def __len__(self):
+        return len(self._references)
+
     def add(self, reference, validate=True):
         if validate:
             jsonschema.validate(instance=[reference], schema=csl_json_schema.schema)
@@ -37,7 +40,7 @@ class Container:
             json.dump(self.references(), outfile, ensure_ascii=False, indent=indent)
 
     def modify(self, patches, validate=True, references=None):
-        """Modify the references by applying JSON Patch.
+        """Modify the references by applying patches in JSON Patch format.
         If `references` is None, then apply to the references of this container.
         `patches` is a dictionary with the `id` of a reference as key,
         and the JSON Patch to apply to the reference as a value.

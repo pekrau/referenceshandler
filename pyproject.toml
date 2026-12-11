@@ -1,6 +1,6 @@
 [project]
 name = "referenceshandler"
-version = "0.1.0"
+version = "0.1.1"
 description = "Library and tools to handle bibliographic data read from different file formats, using CSL JSON as standard format."
 readme = "README.md"
 authors = [
@@ -13,13 +13,17 @@ dependencies = [
     "jsonschema>=4.26.0",
 ]
 
-keywords = ["python", "Markdown", "DOCX", "PDF", "EPUB3", "HTML"]
+keywords = ["python", "bibliography", "CSL JSON"]
 classifiers = [
   "Development Status :: 2 - Pre-Alpha",
   "Intended Audience :: Developers",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.14",
 ]
+
+[project.urls]
+Homepage = "https://github.com/pekrau/referenceshandler"
+Issues = "https://github.com/pekrau/referenceshandler/issues"
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]

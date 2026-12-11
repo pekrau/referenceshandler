@@ -34,7 +34,7 @@ class Reader(Container):
                 parser = CslParser()
             case _:
                 raise ValueError(f"unknown format '{format}'")
-        parser.parse(filepath.get_text(), validate=validate)
+        parser.parse(filepath.read_text(), validate=validate)
         references = parser.references()
 
         if patches:

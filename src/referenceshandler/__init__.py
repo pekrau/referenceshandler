@@ -1,5 +1,5 @@
-"""Read bibliographic data from different file formats, normalizing to a
-dictionary for each entry.
+"""Library and tools to handle bibliographic data read from different
+file formats, using CSL JSON as standard format.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
