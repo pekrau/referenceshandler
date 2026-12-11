@@ -117,6 +117,7 @@ doi = "10.1126/science.aai8851",
 issn = "0036-8075,1095-9203",
 language = "en"
 }
+
 @BOOK{Popper2017-ox,
 title = "Det öppna samhället och dess fiender",
 author = "Popper, Karl",

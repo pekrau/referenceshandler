@@ -1,16 +1,24 @@
 [project]
 name = "referenceshandler"
 version = "0.1.0"
-description = "Handle bibliographic data read from different file formats, using CSL JSON as standard format."
+description = "Library and tools to handle bibliographic data read from different file formats, using CSL JSON as standard format."
 readme = "README.md"
 authors = [
     { name = "Per Kraulis", email = "per.kraulis@gmail.com" }
 ]
-requires-python = ">=3.12"
+requires-python = ">=3.14"
 dependencies = [
     "bibtexparser>=2.1.0",
     "jsonpatch>=1.48",
     "jsonschema>=4.26.0",
+]
+
+keywords = ["python", "Markdown", "DOCX", "PDF", "EPUB3", "HTML"]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.14",
 ]
 
 [build-system]

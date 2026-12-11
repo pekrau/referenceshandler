@@ -1,29 +1,27 @@
 # referenceshandler
 
-Handle bibliographic data read from different file formats, using CSL
-JSON as standard format.
+Library and tools to handle bibliographic data read from different file formats,
+using CSL JSON as standard format.
 
 This implementation was guided by
-[Library Format: Bibliographic and citation record formats](https://libraryformat.com/)
-and
-[The CSE-Style Citation Quick Guide; Name-Year](https://www.csemanual.org/Tools/CSE-Citation-Quick-Guide.html).
+[Library Format: Bibliographic and citation record formats](https://libraryformat.com/),
+[The CSE-Style Citation Quick Guide; Name-Year](https://www.csemanual.org/Tools/CSE-Citation-Quick-Guide.html) and
+[The Writing Center, U Wisconsin-Madison, CSE Name-Year](https://writing.wisc.edu/handbook/citation/doccse/nameyear/).
 
-# Notes
+# Usage
 
-APA style 7th editition, English https://www.scribbr.com/category/apa-style/
+The software is under development; the API is volatile.
 
-- (Venkataraman et al., 2026)
-- Venkataraman et al. (2026)
-- Venkataraman, V. V., Hagen, E. H., Stibbard-Hawkes, D., Hames, R., Lew-Levy, S., Jang, H., Glowacki, L., Hoffman, J., Kramer, K., Davis, H. E., Starkweather, K., Hewlett, B., Garfield, Z. H., & Kelly, R. L. (2026). The meanings and dividends of Man The Hunter. *Evolution and Human Behavior*, 47(3), 106840. https://doi.org/10.1016/j.evolhumbehav.2026.106840
+# License
 
-- (De Waal, 2016)
-- De Waal, F. B. M. (2016). Apes know what others believe. *Science*, 354(6308), 39–40. https://doi.org/10.1126/science.
+[MIT](https://raw.githubusercontent.com/pekrau/referencesreader/refs/heads/main/LICENSE)
 
-- (Tomasello, 2016)
-- Tomasello (2016)
-- Tomasello, M. (2016). *A Natural History of Human Morality.* Harvard University Press.
+# Software
 
-CSE name-year https://www.csemanual.org/Tools/CSE-Citation-Quick-Guide.html, tab "Name-Year"
+This code has been lovingly hand-crafted. No AI tools were used in its development.
 
-- Graham JR. 2019. The structure and stratigraphical relations of the Lough Nafooey Group, South Mayo. Irish Journal of Earth Sciences. 37: 1–18.
-- (Graham 2019)
+Written in Python https://www.python.org/ using:
+
+- BibTexParser https://bibtexparser.readthedocs.io/en/main/
+- jsonschema https://github.com/python-jsonschema/jsonschema
+- jsonpatch https://github.com/stefankoegl/python-json-patch

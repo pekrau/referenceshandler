@@ -1,4 +1,8 @@
-"Default reference styling; similar but not same as the CSE Name-Year specification."
+"""Default reference styling; approximates the CSE Name-Year specification.
+
+See https://www.csemanual.org/Tools/CSE-Citation-Quick-Guide.html
+and https://writing.wisc.edu/handbook/citation/doccse/nameyear/
+"""
 
 from .base import BaseStylist
 
@@ -56,9 +60,6 @@ class DefaultStylist(BaseStylist):
             yield " "
             yield publisher
             yield "."
-        if isbn := self.get_isbn(reference):
-            yield " ISBN "
-            yield isbn
 
     def get_reference_article_journal(self, reference):
         "Generate tokens for the rest of the reference for an article-journal."
@@ -79,9 +80,3 @@ class DefaultStylist(BaseStylist):
                 yield ":"
                 yield page
             yield "."
-        if doi := reference.get("DOI"):
-            yield " DOI "
-            yield doi
-
-    def get_year(self, reference):
-        return reference.get("original-date", reference["issued"])["date-parts"][0][0]

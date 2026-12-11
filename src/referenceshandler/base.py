@@ -125,3 +125,22 @@ class BaseStylist:
         if len(isbn) == 9:
             isbn = "0" + isbn
         return isbn
+
+    def get_year(self, reference, bc=False):
+        """Return the year of the publication: from original-date, if available,
+        otherwise from `issued`.
+        If `bc` is True, render negative year as `yearBC` and years less than 1000
+        as `yearAD`.
+        """
+        year = reference.get("original-date", reference["issued"])["date-parts"][0][0]
+        if bc:
+            try:
+                year = int(year)
+            except ValueError:  # Give up.
+                pass
+            else:
+                if year < 0:
+                    year = f"{-year}BC"
+                elif year < 1000:
+                    year = f"{year}AD"
+        return year

@@ -14,11 +14,11 @@ def test_stylist():
     citation = build_string(stylist.get_citation(references[0]))
     assert citation == "Lie-Panis et al. 2026"
     record = build_string(stylist.get_record(references[0]))
-    assert record == "Lie-Panis, Julien , Léo  Fitouchi, Nicolas  Baumard, and Jean-Baptiste  André. 2026. Why human societies adopt rigid moral rules: The efficiency-robustness trade-off._Proc. Natl. Acad. Sci. U. S. A._ 123(28):e2535467123. DOI 10.1073/pnas.2535467123"
+    assert record == "Lie-Panis, Julien , Léo  Fitouchi, Nicolas  Baumard, and Jean-Baptiste  André. 2026. Why human societies adopt rigid moral rules: The efficiency-robustness trade-off._Proc. Natl. Acad. Sci. U. S. A._ 123(28):e2535467123."
     citation = build_string(stylist.get_citation(references[1]))
     assert citation == "Williams et al. 2026"
     record = build_string(stylist.get_record(references[1]))
-    assert record == "Williams, Daniel , Sam  Wilkinson, and Kengo  Miyazono. 2026. _The Social Roots of Delusions_. Oxford, England: Oxford University Press. ISBN 9780192874177"
+    assert record == "Williams, Daniel , Sam  Wilkinson, and Kengo  Miyazono. 2026. _The Social Roots of Delusions_. Oxford, England: Oxford University Press."
 
 
 def build_string(generator):

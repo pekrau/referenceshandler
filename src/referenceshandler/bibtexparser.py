@@ -55,6 +55,8 @@ class BibtexParser(BaseParser):
                 reference["type"] = "collection"
             case "inproceedings":
                 reference["type"] = "paper-conference"
+            case "misc":
+                reference["type"] = "document"
             case _:
                 raise ValueError(f"cannot handle BibTex type '{entry.entry_type}'")
         self.set("title")
@@ -80,6 +82,23 @@ class BibtexParser(BaseParser):
         self.set("keyword", "keywords")
         for key in ["doi", "isbn", "issn", "pmid", "pmcid", "url"]:
             self.set(key.upper(), key)
+        # Handle website as represented in Paperpile.
+        if entry.entry_type == "misc":
+            if field := entry.get("howpublished"):
+                try:
+                    pos = field.value.index("http")
+                except ValueError:
+                    pass
+                else:
+                    reference["URL"] = field.value[pos:].rstrip("}")
+                    reference["type"] = "webpage"
+            if field := entry.get("note"):
+                if field.value.startswith("Accessed:"):
+                    parts = field.value.split()
+                    if len(parts) == 2:
+                        parts = parts[1].split("-")
+                        if len(parts) == 3:
+                            reference["accessed"] = self.convert_date(parts[0], parts[1], parts[2])
         return reference
 
     def set(self, ikey, ekey=None):
@@ -108,19 +127,22 @@ class BibtexParser(BaseParser):
             result.append(name)
         return result
 
-    def convert_date(self, year, month):
-        "Convert year and month to a CSL JSON date."
+    def convert_date(self, year, month, day=None):
+        "Convert year, month and day to a CSL JSON date."
         date = [year]
-        day = None
         if month:
-            parts = month.split("#")
-            if len(parts) == 2 and parts[1]:
-                month = MONTHS[parts[1].strip().casefold()]
-                day = int("".join([c for c in parts[0] if c in string.digits]))
-            elif len(parts) == 1 and parts[0]:
-                month = MONTHS[parts[0].strip().casefold()]
-            else:
-                pass  # Let the month value be as-is.
+            try:
+                if not (1 <= int(month) <= 12):
+                    raise ValueError
+            except ValueError:
+                parts = month.split("#") # Paperpile representation of month-day.
+                if len(parts) == 2 and parts[1]:
+                    month = MONTHS[parts[1].strip().casefold()]
+                    day = int("".join([c for c in parts[0] if c in string.digits]))
+                elif len(parts) == 1 and parts[0]:
+                    month = MONTHS[parts[0].strip().casefold()]
+                else:
+                    pass  # Let the month value be as-is.
         if month:
             date.append(str(month))
             if day:
