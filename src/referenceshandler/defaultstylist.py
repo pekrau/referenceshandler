@@ -16,9 +16,9 @@ class DefaultStylist(BaseStylist):
         if len(author) == 1:
             name = self.get_family_name(author[0])
         elif len(author) == 2:
-            name = f'{self.get_family_name(author[0])} and {self.get_family_name(author[1])}'
+            name = f"{self.get_family_name(author[0])} and {self.get_family_name(author[1])}"
         else:
-            name = f'{self.get_family_name(author[0])} et al.'
+            name = f"{self.get_family_name(author[0])} et al."
         yield f"{name} {self.get_year(reference)}"
 
     def get_record(self, reference):

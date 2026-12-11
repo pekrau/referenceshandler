@@ -56,7 +56,9 @@ class Container:
                 jsonschema.validate(instance=[patched], schema=csl_json_schema.schema)
             if patched["id"] != oldid:
                 if patched["id"] in references:
-                    raise KeyError(f"patched reference id '{patched['id']}' already in references") 
+                    raise KeyError(
+                        f"patched reference id '{patched['id']}' already in references"
+                    )
                 del references[oldid]
                 references[patched["id"]] = patched
 
@@ -88,7 +90,9 @@ class BaseStylist:
         else:
             return author["family"]
 
-    def get_full_name(self, author, family_first=False, givens_initial=True, given_first_full=True):
+    def get_full_name(
+        self, author, family_first=False, givens_initial=True, given_first_full=True
+    ):
         "Return the full name, specified by the flags."
         if particle := author.get("non-dropping-particle"):
             family = f'{particle} {author["family"]}'

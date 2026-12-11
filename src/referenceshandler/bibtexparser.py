@@ -98,7 +98,9 @@ class BibtexParser(BaseParser):
                     if len(parts) == 2:
                         parts = parts[1].split("-")
                         if len(parts) == 3:
-                            reference["accessed"] = self.convert_date(parts[0], parts[1], parts[2])
+                            reference["accessed"] = self.convert_date(
+                                parts[0], parts[1], parts[2]
+                            )
         return reference
 
     def set(self, ikey, ekey=None):
@@ -135,7 +137,7 @@ class BibtexParser(BaseParser):
                 if not (1 <= int(month) <= 12):
                     raise ValueError
             except ValueError:
-                parts = month.split("#") # Paperpile representation of month-day.
+                parts = month.split("#")  # Paperpile representation of month-day.
                 if len(parts) == 2 and parts[1]:
                     month = MONTHS[parts[1].strip().casefold()]
                     day = int("".join([c for c in parts[0] if c in string.digits]))

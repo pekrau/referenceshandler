@@ -9,9 +9,11 @@ def test_bibtex():
     references = parser.references()
     assert len(references) == 7
     import json
+
     with open("bibtex.json", "w") as outfile:
         json.dump(references, outfile, ensure_ascii=False, indent=2)
     parser.write("csl_json.json")
+
 
 def test_patch():
     parser = BibtexParser()
@@ -20,13 +22,13 @@ def test_patch():
     assert parser["lie-panis2026-qc"]["id"] == "lie-panis2026-qc"
     assert "lie-panis2026" not in parser
     patches = {
-        "lie-panis2026-qc":
-        [dict(op="replace", path="/id", value="lie-panis2026")]
+        "lie-panis2026-qc": [dict(op="replace", path="/id", value="lie-panis2026")]
     }
     parser.modify(patches)
     assert "lie-panis2026-qc" not in parser
     assert "lie-panis2026" in parser
     import json
+
     with open("bibtex_patched.json", "w") as outfile:
         json.dump(parser.references(), outfile, ensure_ascii=False, indent=2)
     assert parser["lie-panis2026"]["id"] == "lie-panis2026"

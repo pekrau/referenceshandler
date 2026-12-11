@@ -88,7 +88,7 @@ class RisParser(BaseParser):
                 reference["id"] = (
                     f'{reference["author"][0]["family"].casefold().replace(' ', '-')}{reference["issued"]["date-parts"][0][0]}'
                 )
-            except KeyError, IndexError: # Desperate measure...
+            except KeyError, IndexError:  # Desperate measure...
                 count = 0
                 while f"id{count}" in self:
                     count += 1

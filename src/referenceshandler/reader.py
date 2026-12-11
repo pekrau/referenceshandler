@@ -41,4 +41,6 @@ class Reader(Container):
             self.modify(patches, validate=validate, references=references)
 
         for reference in references:
-            self.add(reference, validate=False) # Validation already done, if specified.
+            self.add(
+                reference, validate=False
+            )  # Validation already done, if specified.

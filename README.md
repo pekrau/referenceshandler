@@ -10,7 +10,8 @@ This implementation was guided by
 
 # Usage
 
-The software is under development; the API is volatile.
+This software is under development; the API is volatile. No point in providing
+documentation until some stability has been reached.
 
 # License
 
